@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Count Digits of a Number</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f5f9;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+            width: 350px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #34495e;
+            margin-bottom: 25px;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #27ae60;
+            border: none;
+            color: white;
+            font-size: 18px;
+            padding: 12px 0;
+            width: 100%;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #1e8449;
+        }
+
+        #result {
+            margin-top: 25px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Count Digits of a Number</h1>
+        <input type="number" id="numberInput" placeholder="Enter a number" />
+        <button onclick="countDigits()">Count Digits</button>
+        <p id="result"></p>
+    </div>
+
+    <script>
+        function countDigits() {
+            const numInput = document.getElementById('numberInput').value.trim();
+
+            if (numInput === '') {
+                document.getElementById('result').innerText = "Please enter a number.";
+                return;
+            }
+
+            // Remove negative sign and decimal point if any (count only digits)
+            const cleanedNum = numInput.replace(/[-.]/g, '');
+
+            // Count digits by length
+            const digitCount = cleanedNum.length;
+
+            document.getElementById('result').innerText = `Number of digits: ${digitCount}`;
+        }
+    </script>
+
+</body>
+</html>

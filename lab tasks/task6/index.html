@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Palindrome Checker</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #e9f0ff;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+            width: 350px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 25px;
+            color: #2c3e50;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color: #6c63ff;
+            border: none;
+            color: white;
+            padding: 12px 0;
+            width: 100%;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #5145d4;
+        }
+
+        #result {
+            margin-top: 25px;
+            font-weight: 600;
+            font-size: 18px;
+            color: #34495e;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Palindrome Checker</h1>
+        <input type="text" id="inputString" placeholder="Enter a string" />
+        <button onclick="checkPalindrome()">Check</button>
+        <p id="result"></p>
+    </div>
+
+    <script>
+        function checkPalindrome() {
+            let str = document.getElementById('inputString').value;
+            if (str === '') {
+                document.getElementById('result').innerText = 'Please enter a string.';
+                return;
+            }
+            
+            // Remove non-alphanumeric chars and convert to lowercase
+            let cleanedStr = str.toLowerCase().replace(/[^a-z0-9]/g, '');
+            
+            // Reverse the cleaned string
+            let reversedStr = cleanedStr.split('').reverse().join('');
+            
+            if (cleanedStr === reversedStr) {
+                document.getElementById('result').innerText = `"${str}" is a Palindrome!`;
+                document.getElementById('result').style.color = 'green';
+            } else {
+                document.getElementById('result').innerText = `"${str}" is NOT a Palindrome.`;
+                document.getElementById('result').style.color = 'red';
+            }
+        }
+    </script>
+
+</body>
+</html>

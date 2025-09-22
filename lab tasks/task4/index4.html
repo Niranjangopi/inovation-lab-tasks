@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Count Vowels in a String</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f3f7fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            width: 400px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #34495e;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Count Vowels</h1>
+
+        <input type="text" id="inputString" placeholder="Enter a string..." />
+
+        <button onclick="countVowels()">Count Vowels</button>
+
+        <p id="result"></p>
+    </div>
+
+    <script>
+        function countVowels() {
+            const input = document.getElementById("inputString").value.toLowerCase();
+            const vowels = ['a', 'e', 'i', 'o', 'u'];
+            let count = 0;
+
+            // Loop through the string
+            for (let char of input) {
+                if (vowels.includes(char)) {
+                    count++;
+                }
+            }
+
+            document.getElementById("result").innerText = `Number of vowels: ${count}`;
+        }
+    </script>
+
+</body>
+</html>

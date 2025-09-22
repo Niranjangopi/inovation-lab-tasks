@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Find Maximum in an Array</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            width: 400px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .array-display {
+            font-size: 18px;
+            background-color: #eef6ff;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #maxResult {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Find Maximum in an Array</h1>
+
+        <div class="array-display">
+            Array: [10, 25, 3, 7, 89, 14]
+        </div>
+
+        <button onclick="findMax()">Find Maximum</button>
+
+        <p id="maxResult"></p>
+    </div>
+
+    <script>
+        function findMax() {
+            const numbers = [10, 25, 3, 7, 89, 14];
+            const maxNumber = Math.max(...numbers);
+            document.getElementById("maxResult").innerText = `The maximum number is: ${maxNumber}`;
+        }
+    </script>
+
+</body>
+</html>
